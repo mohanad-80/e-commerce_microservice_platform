@@ -1,11 +1,14 @@
 package com.konecta.ecommerce.order_service.service;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
 import com.konecta.ecommerce.order_service.client.ProductClient;
-import com.konecta.ecommerce.order_service.dto.OrderRequest;
 import com.konecta.ecommerce.order_service.dto.ProductResponse;
 import com.konecta.ecommerce.order_service.model.Order;
 import com.konecta.ecommerce.order_service.model.OrderItem;
@@ -19,39 +22,43 @@ public class OrderService {
 
   private final OrderRepository orderRepository;
   private final ProductClient productClient;
+  private final CartClient cartClient;
 
-  public Order placeOrder(OrderRequest orderRequest) {
+  public Order placeOrder(Integer userId) {
+    Map<String, Integer> cart = cartClient.getCart(userId.toString());
+
+    if (cart == null || cart.isEmpty()) {
+      throw new RuntimeException("Cart is empty. Cannot place order.");
+    }
+
+    List<OrderItem> orderItems = new ArrayList<>();
+    BigDecimal total = BigDecimal.ZERO;
+
+    for (Map.Entry<String, Integer> entry : cart.entrySet()) {
+      Integer productId = Integer.valueOf(entry.getKey());
+      Integer quantity = entry.getValue();
+
+      ProductResponse product = productClient.getProductById(productId);
+
+      OrderItem item = OrderItem.builder()
+          .productId(productId)
+          .quantity(quantity)
+          .price(product.price())
+          .build();
+
+      orderItems.add(item);
+      total = total.add(product.price().multiply(BigDecimal.valueOf(quantity)));
+    }
+
     Order order = Order.builder()
-        .userId(orderRequest.userId())
-        .orderDate(java.time.LocalDateTime.now())
+        .userId(userId)
+        .orderItems(orderItems)
+        .totalAmount(total)
         .status("PLACED")
+        .orderDate(LocalDateTime.now())
         .build();
 
-    var orderItems = orderRequest.orderItems().stream().map(item -> {
-      ProductResponse product = productClient.getProductById(item.productId());
-      System.out.println("Fetched product: " + product);
-
-      if (product.stock() == null || product.stock() < item.quantity()) {
-        throw new RuntimeException("Product with id " + item.productId() + " is out of stock or insufficient stock.");
-      }
-
-      return OrderItem.builder()
-          .productId(item.productId())
-          .quantity(item.quantity())
-          .price(product.price())
-          .order(order)
-          .build();
-    }).toList();
-
-    var totalAmount = orderItems.stream()
-        .map(oi -> oi.getPrice().multiply(java.math.BigDecimal.valueOf(oi.getQuantity())))
-        .reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add);
-
-    order.setOrderItems(orderItems);
-    order.setTotalAmount(totalAmount);
-
-    orderRepository.save(order);
-    return order;
+    return orderRepository.save(order);
   }
 
   public List<Order> getAllOrders() {

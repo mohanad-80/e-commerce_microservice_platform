@@ -1,0 +1,8 @@
+{
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.project.sourcePaths": [
+    "backend/java-services/product-service/src",
+    "backend/java-services/product-service"
+  ],
+  "java.configuration.updateBuildConfiguration": "automatic"
+}

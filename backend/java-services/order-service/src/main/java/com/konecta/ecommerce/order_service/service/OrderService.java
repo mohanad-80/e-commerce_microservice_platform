@@ -58,7 +58,12 @@ public class OrderService {
         .orderDate(LocalDateTime.now())
         .build();
 
-    return orderRepository.save(order);
+    Order savedOrder = orderRepository.save(order);
+
+    // Extend cart expiration to 7 days (168 hours)
+    cartClient.setCartExpiration(userId.toString(), 168);
+
+    return savedOrder;
   }
 
   public List<Order> getAllOrders() {

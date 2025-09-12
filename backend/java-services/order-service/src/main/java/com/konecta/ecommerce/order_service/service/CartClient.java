@@ -16,4 +16,16 @@ public class CartClient {
             .bodyToMono(new ParameterizedTypeReference<Map<String, Integer>>() {})
             .block();
     }
+
+    public void setCartExpiration(String userId, int hours) {
+        webClient.post()
+            .uri(uriBuilder -> uriBuilder
+                .path("/api/cart/expire")
+                .queryParam("userId", userId)
+                .queryParam("hours", hours)
+                .build())
+            .retrieve()
+            .bodyToMono(Void.class)
+            .block();
+    }
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("cart-service")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4465ac7d47573b4eb345ca1eecb7b0eac4ea63ff")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+58e8d9d728e7fc0e2e8c8a2cf2036859644aa8b3")]
 [assembly: System.Reflection.AssemblyProductAttribute("cart-service")]
 [assembly: System.Reflection.AssemblyTitleAttribute("cart-service")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

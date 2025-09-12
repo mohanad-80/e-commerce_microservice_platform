@@ -36,4 +36,14 @@ public class ProductController {
     return productService.getProductById(id);
   }
 
+  @GetMapping("/{id}/has-stock")
+  @ResponseStatus(HttpStatus.OK)
+  public boolean hasProductStock(
+      @PathVariable Integer id,
+      @RequestParam Integer quantity
+  ) {
+      ProductResponse product = productService.getProductById(id);
+      return product != null && product.stock() != null && product.stock() >= quantity;
+  }
+
 }

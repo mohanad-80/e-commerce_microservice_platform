@@ -28,4 +28,14 @@ public class OrderController {
     public List<Order> getAllOrders() {
         return orderService.getAllOrders();
     }
+
+    @GetMapping("/{id}")
+    public Order getOrderById(@PathVariable Integer id) {
+        return orderService.getOrderById(id);
+    }
+
+    @PatchMapping("/{id}/status")
+    public Order updateOrderStatus(@PathVariable Integer id, @RequestParam String status) {
+        return orderService.updateOrderStatus(id, status);
+    }
 }

@@ -69,4 +69,22 @@ public class OrderService {
   public List<Order> getAllOrders() {
     return orderRepository.findAll();
   }
+
+  public Order getOrderById(Integer id) {
+    return orderRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Order not found with id: " + id));
+  }
+
+  public Order updateOrderStatus(Integer id, String status) {
+    Order order = orderRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Order not found with id: " + id));
+    order.setStatus(status);
+
+    // If status is "PAID", set cart expiration to forever (0)
+    if ("PAID".equalsIgnoreCase(status)) {
+      cartClient.setCartExpiration(order.getUserId().toString(), 0);
+    }
+
+    return orderRepository.save(order);
+  }
 }

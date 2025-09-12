@@ -13,6 +13,11 @@ builder.Services.AddDbContext<PaymentDbContext>(options =>
         ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection"))
     ));
 
+builder.Services.AddHttpClient("OrderService", client =>
+{
+    client.BaseAddress = new Uri("http://localhost:8081/api/order/");
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

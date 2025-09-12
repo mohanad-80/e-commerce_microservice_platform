@@ -24,4 +24,11 @@ public class Routes {
         .route(RequestPredicates.path("/api/order/**"), HandlerFunctions.http("http://localhost:8081"))
         .build();
   }
+
+  @Bean
+  public RouterFunction<ServerResponse> cartServiceRoute() {
+    return GatewayRouterFunctions.route("cart_service")
+        .route(RequestPredicates.path("/api/cart/**"), HandlerFunctions.http("http://localhost:8082"))
+        .build();
+  }
 }

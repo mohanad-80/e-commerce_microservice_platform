@@ -1,0 +1,51 @@
+<app-header></app-header>
+
+<div class="shop-container">
+  <h1>🛒 Microservices Shop</h1>
+
+  <h2>Products</h2>
+  <div class="products-grid">
+    <div *ngFor="let product of products" class="product-card">
+      <div>
+        <b>{{ product.name }}</b> <br>
+        <small>{{ product.description }}</small> <br>
+        <span>Price: {{ product.price }} | Stock: {{ product.stock }}</span>
+      </div>
+      <div class="product-actions">
+        <input type="number" min="1" [(ngModel)]="quantities[product.id]" placeholder="Qty">
+        <button class="btn-primary" (click)="addToCart(product)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <h2>Your Cart</h2>
+  <div *ngIf="cart.length > 0; else emptyCart">
+    <ul>
+      <li *ngFor="let item of cart">
+        {{ item.product.name }} (x{{ item.quantity }})
+      </li>
+    </ul>
+    <button class="btn-primary" (click)="placeOrder()">Place Order</button>
+  </div>
+  <ng-template #emptyCart>
+    <p>Your cart is empty.</p>
+  </ng-template>
+
+  <div *ngIf="order">
+    <h2>Order Details</h2>
+    <div>
+      <b>Order ID:</b> {{ order?.id }}<br>
+      <b>Status:</b> {{ order?.status }}<br>
+      <b>Total:</b> {{ order?.totalAmount }}<br>
+      <ul>
+        <li *ngFor="let item of order?.orderItems">
+          Product #{{ item.productId }} (x{{ item.quantity }}) - {{ item.price }}
+        </li>
+      </ul>
+    </div>
+    <button *ngIf="!paymentConfirmed" class="btn-primary" (click)="pay()">Pay</button>
+    <div *ngIf="paymentConfirmed" class="payment-confirmed">
+      Payment confirmed! 🎉
+    </div>
+  </div>
+</div>

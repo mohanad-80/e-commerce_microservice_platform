@@ -1,0 +1,40 @@
+<nav
+  style="
+    width: 100%;
+    background: #f7fafc;
+    border-bottom: 1px solid #ddd;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+  "
+>
+  <div
+    style="
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    "
+  >
+    <span style="font-size: 1.3rem; font-weight: bold"
+      >🛒 Microservices Shop</span
+    >
+    <div>
+      <!-- @if (isAuthenticated) {
+      <span style="margin-right: 1rem">Hi {{ username }}</span>
+      <button (click)="logout()" style="padding: 0.3rem 1rem">Logout</button>
+      } @else {
+      <button (click)="login()" style="padding: 0.3rem 1rem">Login</button>
+      } -->
+
+      <ng-container *ngIf="isAuthenticated; else loggedOut">
+        <span style="margin-right: 1rem">Hi {{ username }}</span>
+        <button (click)="logout()" style="padding: 0.3rem 1rem">Logout</button>
+      </ng-container>
+
+      <ng-template #loggedOut>
+        <button (click)="login()" style="padding: 0.3rem 1rem">Login</button>
+      </ng-template>
+    </div>
+  </div>
+</nav>
